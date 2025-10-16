@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Customização Interativa 🎨</title>
+  <style>
+    body {
+      background: #f5f5f5;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 400px;
+    }
+
+    .preview {
+      margin: 20px 0;
+      padding: 20px;
+      border-radius: 10px;
+      background: #eee;
+      transition: all 0.3s ease;
+    }
+
+    .control {
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+
+    input[type="color"],
+    input[type="range"],
+    input[type="text"] {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🎨 Personalize seu texto!</h2>
+    
+    <div class="control">
+      <label for="textInput">Textos: p</label>
+      <input type="text" id="textInput" placeholder="Digite algo..." value="Olá, mundo!">
+    </div>
+
+    <div class="control">
+      <label for="bgColor">Cor de fundo: css</label>
+      <input type="color" id="bgColor" value="#eeeeee">
+    </div>
+
+    <div class="control">
+      <label for="textColor">Cor do texto: color</label>
+      <input type="color" id="textColor" value="#000000">
+    </div>
+
+    <div class="control">
+      <label for="fontSize">Tamanho da fonte:</label>
+      <input type="range" id="fontSize" min="10" max="50" value="20">
+    </div>
+
+    <div class="preview" id="preview">
+      Olá, mundo!
+    </div>
+  </div>
+
+  <script>
+    const textInput = document.getElementById('textInput');
+    const bgColor = document.getElementById('bgColor');
+    const textColor = document.getElementById('textColor');
+    const fontSize = document.getElementById('fontSize');
+    const preview = document.getElementById('preview');
+
+    function updatePreview() {
+      preview.textContent = textInput.value;
+      preview.style.backgroundColor = bgColor.value;
+      preview.style.color = textColor.value;
+      preview.style.fontSize = fontSize.value + 'px';
+    }
+
+    textInput.addEventListener('input', updatePreview);
+    bgColor.addEventListener('input', updatePreview);
+    textColor.addEventListener('input', updatePreview);
+    fontSize.addEventListener('input', updatePreview);
+  </script>
+</body>
+</html>

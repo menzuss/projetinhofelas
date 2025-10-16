@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Monte seu Botão 🖱️</title>
+  <style>
+    body {
+      background: #f0f0f0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 400px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 24px;
+      font-size: 18px;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s ease;
+    }
+
+    .control {
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+
+    input[type="color"],
+    input[type="range"],
+    input[type="text"] {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🎨 Monte seu Botão!</h2>
+
+    <div class="control">
+      <label for="btnText">Texto do botão:</label>
+      <input type="text" id="btnText" value="Clique aqui!">
+    </div>
+
+    <div class="control">
+      <label for="btnColor">Cor do botão:</label>
+      <input type="color" id="btnColor" value="#4CAF50">
+    </div>
+
+    <div class="control">
+      <label for="textColor">Cor do texto:</label>
+      <input type="color" id="textColor" value="#ffffff">
+    </div>
+
+    <div class="control">
+      <label for="borderRadius">Arredondamento:</label>
+      <input type="range" id="borderRadius" min="0" max="50" value="10">
+    </div>
+
+    <div class="control">
+      <label for="hoverColor">Cor ao passar o mouse:</label>
+      <input type="color" id="hoverColor" value="#45a049">
+    </div>
+
+    <button id="customButton">Clique aqui!</button>
+  </div>
+
+  <script>
+    const btnText = document.getElementById('btnText');
+    const btnColor = document.getElementById('btnColor');
+    const textColor = document.getElementById('textColor');
+    const borderRadius = document.getElementById('borderRadius');
+    const hoverColor = document.getElementById('hoverColor');
+    const customButton = document.getElementById('customButton');
+
+    let hoverOriginal = customButton.style.backgroundColor;
+
+    function updateButton() {
+      customButton.textContent = btnText.value;
+      customButton.style.backgroundColor = btnColor.value;
+      customButton.style.color = textColor.value;
+      customButton.style.borderRadius = borderRadius.value + 'px';
+      hoverOriginal = btnColor.value;
+    }
+
+    // Efeito de hover personalizado
+    customButton.addEventListener('mouseover', () => {
+      customButton.style.backgroundColor = hoverColor.value;
+    });
+
+    customButton.addEventListener('mouseout', () => {
+      customButton.style.backgroundColor = btnColor.value;
+    });
+
+    btnText.addEventListener('input', updateButton);
+    btnColor.addEventListener('input', updateButton);
+    textColor.addEventListener('input', updateButton);
+    borderRadius.addEventListener('input', updateButton);
+    hoverColor.addEventListener('input', updateButton);
+  </script>
+</body>
+</html>
